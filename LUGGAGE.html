@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Степени сравнения · LUGGAGE (Grammar)</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #e0e7ff;
+            --secondary: #ec4899;
+            --secondary-light: #fce7f3;
+            --accent: #f59e0b;
+            --accent-light: #fef3c7;
+            --text-main: #1e1b4b;
+            --text-muted: #4b5563;
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --border-radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 960px;
+            width: 100%;
+        }
+
+        /* Заголовки */
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 4px solid var(--primary-light);
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 1.8rem 0 0.8rem;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin: 1.2rem 0 0.6rem;
+        }
+
+        /* Карточки-секции */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Таблицы */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            font-size: 1.05rem;
+        }
+
+        th, td {
+            padding: 1rem 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        /* Выделение */
+        .highlight {
+            background: var(--accent-light);
+            padding: 0.1rem 0.4rem;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #92400e;
+        }
+
+        .highlight-blue {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 0.1rem 0.4rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .highlight-pink {
+            background: #fce7f3;
+            color: #9d174d;
+            padding: 0.1rem 0.4rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        /* Примеры предложений */
+        .example-sentence {
+            background: #f8fafc;
+            border-left: 5px solid var(--secondary);
+            padding: 1rem 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1rem 0;
+            font-size: 1.05rem;
+        }
+
+        .example-sentence .en {
+            display: block;
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Визуальные сравнения (эмодзи) */
+        .visual-comparison {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 16px;
+        }
+
+        .vis-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .vis-icon {
+            font-size: 3.5rem;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .vis-icon.small { font-size: 2rem; }
+        .vis-icon.medium { font-size: 3rem; }
+        .vis-icon.large { font-size: 4.5rem; }
+
+        .vis-label {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .vis-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Упражнения */
+        .exercise-box {
+            background: linear-gradient(135deg, #fdf2f8, #fff1f2);
+            border: 2px dashed #f43f5e;
+            border-radius: var(--border-radius);
+            padding: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .exercise-box h3 {
+            color: #be123c;
+            margin-top: 0;
+        }
+
+        .exercise-box ol {
+            margin-left: 1.5rem;
+        }
+
+        .exercise-box li {
+            margin-bottom: 0.8rem;
+        }
+
+        .blank {
+            display: inline-block;
+            min-width: 100px;
+            border-bottom: 2px solid #f43f5e;
+            margin: 0 0.2rem;
+            text-align: center;
+        }
+
+        /* Адаптив */
+        @media (max-width: 600px) {
+            .card {
+                padding: 1.2rem;
+            }
+            .page-title {
+                font-size: 1.8rem;
+            }
+            .visual-comparison {
+                gap: 1rem;
+            }
+            .vis-icon {
+                font-size: 2.5rem;
+            }
+            .vis-icon.large {
+                font-size: 3.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="page-title">Степени сравнения</h1>
+    <p class="page-subtitle">Сравнительная и превосходная степени прилагательных и наречий · LUGGAGE Grammar</p>
+
+    <!-- ВВЕДЕНИЕ -->
+    <div class="card">
+        <p style="font-size: 1.1rem;">Помимо основной формы (положительной), русские прилагательные (как и английские) имеют две другие степени сравнения: <span class="highlight-blue">сравнительную</span> и <span class="highlight-pink">превосходную</span>.</p>
+        
+        <div class="table-responsive" style="margin-top: 1.5rem;">
+            <table>
+                <tr>
+                    <th>Степень</th>
+                    <th>Пример</th>
+                    <th>English</th>
+                </tr>
+                <tr>
+                    <td>положительная</td>
+                    <td><strong>новый</strong></td>
+                    <td>new</td>
+                </tr>
+                <tr>
+                    <td>сравнительная</td>
+                    <td><span class="highlight">более новый</span>, <span class="highlight">новее</span></td>
+                    <td>newer</td>
+                </tr>
+                <tr>
+                    <td>превосходная</td>
+                    <td><span class="highlight-pink">самый новый</span>, <span class="highlight-pink">новейший</span></td>
+                    <td>newest</td>
+                </tr>
+            </table>
+        </div>
+        
+        <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.95rem;">Примечание: некоторые прилагательные (например, относительные: <em>городской, партийный</em>) не имеют степеней сравнения, так как сравнение не имеет смысла.</p>
+    </div>
+
+    <!-- СРАВНИТЕЛЬНАЯ СТЕПЕНЬ: БОЛЕЕ / МЕНЕЕ -->
+    <div class="card">
+        <h2>1. Сравнительная степень</h2>
+        <p>Образуется двумя способами. <strong>Первый способ:</strong> добавление слов <span class="highlight-blue">более</span> («more») или <span class="highlight-blue">менее</span> («less») перед прилагательным.</p>
+        
+        <div class="table-responsive">
+            <table>
+                <tr><th>Русский</th><th>English</th></tr>
+                <tr><td><strong>более интересный</strong> рассказ</td><td>a more interesting story</td></tr>
+                <tr><td><strong>более интересная</strong> книга</td><td>a more interesting book</td></tr>
+                <tr><td><strong>более интересное</strong> сочинение</td><td>a more interesting composition</td></tr>
+                <tr><td><strong>более интересные</strong> рассказы, книги</td><td>more interesting stories, books</td></tr>
+                <tr><td><strong>менее интересная</strong> книга</td><td>a less interesting book</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- СРАВНИТЕЛЬНАЯ СТЕПЕНЬ: ОКОНЧАНИЯ -->
+    <div class="card">
+        <h3>Второй способ: при помощи окончаний</h3>
+        
+        <h4>а) -ее (если основа односложная, ударение падает на окончание)</h4>
+        <div class="table-responsive">
+            <table>
+                <tr><th>Положительная</th><th>Сравнительная</th><th>English</th></tr>
+                <tr><td>быстрый</td><td><span class="highlight">быстрее</span></td><td>fast — faster</td></tr>
+                <tr><td>длинный</td><td><span class="highlight">длиннее</span></td><td>long — longer</td></tr>
+                <tr><td>светлый</td><td><span class="highlight">светлее</span></td><td>light — lighter</td></tr>
+                <tr><td>интересный</td><td><span class="highlight">интереснее</span></td><td>interesting — more interesting</td></tr>
+                <tr><td>красивый</td><td><span class="highlight">красивее</span></td><td>beautiful — more beautiful</td></tr>
+                <tr><td>свободный</td><td><span class="highlight">свободнее</span></td><td>free — freer</td></tr>
+            </table>
+        </div>
+
+        <!-- Визуальное сравнение для "быстрый - быстрее" -->
+        <div class="visual-comparison">
+            <div class="vis-item">
+                <span class="vis-icon medium">🚗</span>
+                <span class="vis-label">быстрый</span>
+                <span class="vis-sub">fast</span>
+            </div>
+            <div class="vis-item">
+                <span class="vis-icon large">🏎️</span>
+                <span class="vis-label">быстрее</span>
+                <span class="vis-sub">faster</span>
+            </div>
+        </div>
+
+        <h4>б) Изменение согласной + -е (к, г, х, д, т → шипящий)</h4>
+        <div class="table-responsive">
+            <table>
+                <tr><th>Положительная</th><th>Сравнительная</th><th>English</th></tr>
+                <tr><td>дорогой</td><td><span class="highlight">дороже</span></td><td>dear — dearer</td></tr>
+                <tr><td>молодой</td><td><span class="highlight">моложе</span></td><td>young — younger</td></tr>
+                <tr><td>богатый</td><td><span class="highlight">богаче</span></td><td>rich — richer</td></tr>
+                <tr><td>громкий</td><td><span class="highlight">громче</span></td><td>loud — louder</td></tr>
+                <tr><td>тихий</td><td><span class="highlight">тише</span></td><td>quiet — quieter</td></tr>
+                <tr><td>чистый</td><td><span class="highlight">чище</span></td><td>clean — cleaner</td></tr>
+                <tr><td>частый</td><td><span class="highlight">чаще</span></td><td>frequent — more frequent</td></tr>
+            </table>
+        </div>
+
+        <!-- Визуальное сравнение для "тихий - тише" -->
+        <div class="visual-comparison">
+            <div class="vis-item">
+                <span class="vis-icon medium">🔊</span>
+                <span class="vis-label">громкий</span>
+                <span class="vis-sub">loud</span>
+            </div>
+            <div class="vis-item">
+                <span class="vis-icon small">🤫</span>
+                <span class="vis-label">тише</span>
+                <span class="vis-sub">quieter</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ИСКЛЮЧЕНИЯ -->
+    <div class="card">
+        <h2>3. Исключения (нестандартные формы)</h2>
+        
+        <h4>а) С изменением основы</h4>
+        <div class="table-responsive">
+            <table>
+                <tr><th>Положительная</th><th>Сравнительная</th><th>English</th></tr>
+                <tr><td>большой</td><td><span class="highlight">больше</span></td><td>large — larger</td></tr>
+                <tr><td>высокий</td><td><span class="highlight">выше</span></td><td>high — higher; tall — taller</td></tr>
+                <tr><td>далёкий</td><td><span class="highlight">дальше</span></td><td>distant — more distant</td></tr>
+                <tr><td>дешёвый</td><td><span class="highlight">дешевле</span></td><td>cheap — cheaper</td></tr>
+                <tr><td>редкий</td><td><span class="highlight">реже</span></td><td>rare — rarer</td></tr>
+                <tr><td>низкий</td><td><span class="highlight">ниже</span></td><td>low — lower</td></tr>
+                <tr><td>узкий</td><td><span class="highlight">уже</span></td><td>narrow — narrower</td></tr>
+                <tr><td>близкий</td><td><span class="highlight">ближе</span></td><td>near — nearer</td></tr>
+                <tr><td>поздний</td><td><span class="highlight">позже</span></td><td>late — later</td></tr>
+                <tr><td>глубокий</td><td><span class="highlight">глубже</span></td><td>deep — deeper</td></tr>
+                <tr><td>старый</td><td><span class="highlight">старше</span></td><td>old — older</td></tr>
+                <tr><td>широкий</td><td><span class="highlight">шире</span></td><td>wide — wider</td></tr>
+                <tr><td>короткий</td><td><span class="highlight">короче</span></td><td>short — shorter</td></tr>
+            </table>
+        </div>
+
+        <!-- Визуал: старый - старше -->
+        <div class="visual-comparison">
+            <div class="vis-item">
+                <span class="vis-icon small">👦</span>
+                <span class="vis-label">молодой</span>
+                <span class="vis-sub">young</span>
+            </div>
+            <div class="vis-item">
+                <span class="vis-icon large">👴</span>
+                <span class="vis-label">старше</span>
+                <span class="vis-sub">older</span>
+            </div>
+        </div>
+
+        <h4>б) С совершенно другой основой</h4>
+        <div class="table-responsive">
+            <table>
+                <tr><th>Положительная</th><th>Сравнительная</th><th>English</th></tr>
+                <tr><td>маленький</td><td><span class="highlight">меньше</span></td><td>small — smaller</td></tr>
+                <tr><td>плохой</td><td><span class="highlight">хуже</span></td><td>bad — worse</td></tr>
+                <tr><td>хороший</td><td><span class="highlight">лучше</span></td><td>good — better</td></tr>
+            </table>
+        </div>
+
+        <!-- Визуал: маленький - меньше -->
+        <div class="visual-comparison">
+            <div class="vis-item">
+                <span class="vis-icon small">🐜</span>
+                <span class="vis-label">маленький</span>
+                <span class="vis-sub">small</span>
+            </div>
+            <div class="vis-item">
+                <span class="vis-icon medium">🐘</span>
+                <span class="vis-label">больше</span>
+                <span class="vis-sub">bigger</span>
+            </div>
+            <div class="vis-item">
+                <span class="vis-icon large">🐳</span>
+                <span class="vis-label">самый большой</span>
+                <span class="vis-sub">the biggest</span>
+            </div>
+        </div>
+        
+        <p style="margin-top: 1rem;">Сравнительная степень с <span class="highlight-blue">более</span> чаще используется в роли определения. Слово <strong>более</strong> не склоняется; прилагательное после него склоняется обычным образом.</p>
+        
+        <div class="example-sentence">
+            Галина и Никита жили раньше в <strong>более уютной</strong> квартире, но она находилась в <strong>менее приятном</strong> районе.
+            <span class="en">Galina and Nikita used to live in a cosier flat, but it was located in a less agreeable neighbourhood.</span>
+        </div>
+        <div class="example-sentence">
+            Трудно представить себе <strong>более скучный</strong> фильм.
+            <span class="en">It's hard to imagine a more tedious film.</span>
+        </div>
+        <div class="example-sentence">
+            Я предлагаю <strong>более приятную</strong> тему для разговора.
+            <span class="en">May I suggest a more pleasant topic of conversation?</span>
+        </div>
+    </div>
+
+    <!-- УПОТРЕБЛЕНИЕ СРАВНИТЕЛЬНОЙ СТЕПЕНИ -->
+    <div class="card">
+        <h3>Употребление сравнительной степени (без более)</h3>
+        <p>Формы на <strong>-ее / -е</strong> используются только в роли сказуемого (предикативно). Они не склоняются. Слова <span class="highlight">намного</span> или <span class="highlight">гораздо</span> могут использоваться для усиления различия (как «much better»).</p>
+        
+        <div class="example-sentence">
+            Новая квартира Андрея и Ирины <strong>намного уютнее</strong>, чем старая.
+            <span class="en">Andrey and Irina's new flat is much cosier than the old one.</span>
+        </div>
+        <div class="example-sentence">
+            Галина старается не показывать, что она <strong>умнее</strong> мужа.
+            <span class="en">Galina tries not to show that she is brighter than her husband.</span>
+        </div>
+        <div class="example-sentence">
+            Говорят, что внутренняя красота <strong>гораздо важнее</strong> внешней, но часто думают наоборот.
+            <span class="en">People say that inner beauty is much more important than outward beauty, but they often think the reverse.</span>
+        </div>
+
+        <h4>Важные формы на -ший (употребляются как определения и как превосходная степень)</h4>
+        <div class="table-responsive">
+            <table>
+                <tr><th>Положительная</th><th>Форма на -ший</th><th>English</th></tr>
+                <tr><td>хороший</td><td><span class="highlight-pink">лучший</span></td><td>good — better, best</td></tr>
+                <tr><td>высокий</td><td><span class="highlight-pink">высший</span></td><td>high — higher, highest</td></tr>
+                <tr><td>молодой</td><td><span class="highlight-pink">младший</span></td><td>young — younger, youngest (junior)</td></tr>
+                <tr><td>старый</td><td><span class="highlight-pink">старший</span></td><td>old — elder, eldest (senior)</td></tr>
+            </table>
+        </div>
+        
+        <div class="example-sentence">
+            Это моя <strong>младшая</strong> сестра. (ср. Она <strong>моложе</strong> меня на три года.)
+            <span class="en">This is my younger / youngest sister. (She is three years younger than me.)</span>
+        </div>
+        <div class="example-sentence">
+            Толя — <strong>лучший</strong> друг Ани.
+            <span class="en">Tolya is Anya's best friend.</span>
+        </div>
+
+        <h4>Сравнение с "чем" и "такой же... как"</h4>
+        <p>Если говорят, что один предмет равен другому в каком-то отношении, используется конструкция <strong>такой же (хороший), как (и)</strong> («as [good] as»).</p>
+        <div class="example-sentence">
+            Этот дом <strong>такой же красивый, как (и)</strong> соседний.
+            <span class="en">This house is as pretty as the one next door.</span>
+        </div>
+        <div class="example-sentence">
+            Этот дом <strong>красивее, чем</strong> соседний.
+            <span class="en">This house is prettier than the one next door.</span>
+        </div>
+        <p>Конструкция с <strong>чем</strong> может быть заменена родительным падежом:</p>
+        <div class="example-sentence">
+            Галина <strong>умнее, чем Никита</strong>. = Галина <strong>умнее Никиты</strong>.
+            <span class="en">Galina is brighter than Nikita.</span>
+        </div>
+    </div>
+
+    <!-- НАРЕЧИЯ -->
+    <div class="card">
+        <h3>Сравнительная степень наречий</h3>
+        <p>Наречия также имеют сравнительную степень на <strong>-ее / -е</strong> (идентичную сравнительной степени соответствующего прилагательного). Особенно часто встречаются формы: <span class="highlight">много — больше</span>, <span class="highlight">мало — меньше</span>.</p>
+        
+        <div class="example-sentence">
+            (холодно) Сегодня <strong>холоднее</strong>, чем вчера.
+            <span class="en">It's colder today than it was yesterday.</span>
+        </div>
+        <div class="example-sentence">
+            (хорошо, сильно) Линда играет в теннис <strong>лучше</strong>, чем Андрей, но он бьёт по мячу <strong>сильнее</strong>, чем она.
+            <span class="en">Linda plays tennis better than Andrey, but Andrey hits the ball harder than Linda.</span>
+        </div>
+        <div class="example-sentence">
+            (рано, часто) <strong>Раньше</strong> Никита ловил рыбу <strong>чаще</strong>, чем сейчас.
+            <span class="en">Earlier [in his life] Nikita used to go fishing more often than now.</span>
+        </div>
+        <div class="example-sentence">
+            (много) На стадионе было <strong>больше</strong> зрителей, чем на прошлой неделе.
+            <span class="en">There were more spectators at the stadium than last week.</span>
+        </div>
+        <div class="example-sentence">
+            (дешево) В России книги стоят всё ещё <strong>дешевле</strong>, чем на Западе.
+            <span class="en">Books are still cheaper in Russia than in the West.</span>
+        </div>
+    </div>
+
+    <!-- ПРИСТАВКА ПО- -->
+    <div class="card" style="background: linear-gradient(135deg, #fef3c7, #fffbeb); border-color: #f59e0b;">
+        <h3>Приставка по- в разговорной речи</h3>
+        <p>В разговорной речи сравнительная степень часто имеет приставку <strong>по-</strong>, которая передаёт значение небольшого различия: например, <em>почаще</em> — «a bit more often». В повседневном употреблении приставка иногда добавляется «автоматически» и не обязательно меняет значение.</p>
+        
+        <div class="example-sentence" style="border-left-color: #f59e0b;">
+            Беги <strong>побыстрее</strong>!
+            <span class="en">Run a bit faster!</span>
+        </div>
+        <div class="example-sentence" style="border-left-color: #f59e0b;">
+            Сегодня <strong>потеплее</strong>, чем вчера.
+            <span class="en">It's a bit warmer today than yesterday.</span>
+        </div>
+        <div class="example-sentence" style="border-left-color: #f59e0b;">
+            Давай <strong>поживее</strong>!
+            <span class="en">Get a move on!</span>
+        </div>
+        <div class="example-sentence" style="border-left-color: #f59e0b;">
+            Если бы ты приехал <strong>пораньше</strong>, ты бы видел прекрасное северное сияние.
+            <span class="en">If you'd arrived a bit earlier, you'd have seen the magnificent northern lights.</span>
+        </div>
+        <div class="example-sentence" style="border-left-color: #f59e0b;">
+            У вас ничего нет <strong>подешевле</strong>?
+            <span class="en">You wouldn't have anything a bit cheaper, would you?</span>
+        </div>
+    </div>
+
+    <!-- ПРЕВОСХОДНАЯ СТЕПЕНЬ -->
+    <div class="card">
+        <h2>Превосходная степень</h2>
+        <p>Образуется тремя способами.</p>
+        
+        <h3>1. При помощи местоимения самый (склоняется так же, как прилагательное)</h3>
+        <div class="table-responsive">
+            <table>
+                <tr><th>Русский</th><th>English</th></tr>
+                <tr><td><strong>самый интересный</strong> рассказ</td><td>the most interesting story</td></tr>
+                <tr><td><strong>самая интересная</strong> книга</td><td>the most interesting book</td></tr>
+                <tr><td><strong>самое интересное</strong> сочинение</td><td>the most interesting composition</td></tr>
+                <tr><td><strong>самые интересные</strong> рассказы, книги</td><td>the most interesting stories, books</td></tr>
+            </table>
+        </div>
+        
+        <div class="example-sentence">
+            Андрей и Ирина живут в <strong>самом приятном</strong> районе города.
+            <span class="en">Andrey and Irina live in the most pleasant part of town.</span>
+        </div>
+        <div class="example-sentence">
+            <strong>Самых интересных</strong> людей можно увидеть на вокзалах.
+            <span class="en">The most interesting people can be seen at the railway stations.</span>
+        </div>
+
+        <h3>2. При помощи окончаний -ейш(ий) и -айш(ий) (всегда под ударением)</h3>
+        <div class="table-responsive">
+            <table>
+                <tr><th>Положительная</th><th>Превосходная</th><th>English</th></tr>
+                <tr><td>старый</td><td><span class="highlight-pink">старейший</span></td><td>old — oldest</td></tr>
+                <tr><td>близкий</td><td><span class="highlight-pink">ближайший</span></td><td>near — nearest</td></tr>
+            </table>
+        </div>
+        
+        <div class="example-sentence">
+            Где здесь <strong>ближайшая</strong> станция метро?
+            <span class="en">Where's the nearest metro station?</span>
+        </div>
+        
+        <p style="margin-top: 0.5rem; font-size: 0.95rem; color: var(--text-muted);">Эти формы характерны для литературного языка (за некоторыми исключениями, например <em>ближайший</em>).</p>
+
+        <h3>3. При помощи неизменяемого наречия наиболее</h3>
+        <div class="example-sentence">
+            Последнее предложение было <strong>наиболее убедительным</strong>.
+            <span class="en">The last proposal was the most convincing one.</span>
+        </div>
+    </div>
+
+    <!-- УПОТРЕБЛЕНИЕ ПРЕВОСХОДНОЙ -->
+    <div class="card">
+        <h3>Употребление превосходной степени</h3>
+        <p>1. После превосходной степени может стоять родительный падеж или выражение времени/места.</p>
+        <div class="example-sentence">
+            Певек — <strong>самый северный город (в) России</strong>.
+            <span class="en">Pevek is the northernmost town in Russia.</span>
+        </div>
+        <div class="example-sentence">
+            Это был <strong>самый трудный экзамен в этом году / этого года</strong>.
+            <span class="en">It was the hardest exam this year / the hardest exam of the year.</span>
+        </div>
+
+        <p style="margin-top: 1.5rem;">2. Превосходная степень наречий состоит из сравнительной степени + <strong>всех</strong> или <strong>всего</strong>.</p>
+        <div class="example-sentence">
+            Аня <strong>больше всего</strong> любит кататься на скейтборде.
+            <span class="en">Anya likes skateboarding more than anything else.</span>
+        </div>
+        <div class="example-sentence">
+            <strong>Больше всего</strong> Линда любит испанских теноров.
+            <span class="en">Linda likes Spanish tenors most of all.</span>
+        </div>
+        <div class="example-sentence">
+            <strong>Чаще всего</
