@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Музыка и Саксофон — Интерактивный урок</title>
+  <style>
+    :root {
+      --bg-color: #f7f4ee;
+      --card-bg: #ffffff;
+      --primary: #2b2623;
+      --accent: #b86b28;
+      --accent-soft: #fdf3e7;
+      --b2-color: #b52b27;
+      --border: #e5dfd5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--primary);
+      line-height: 1.65;
+      margin: 0;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      margin: 0;
+      color: #6b625b;
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(43, 38, 35, 0.05);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: 1.35rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    /* B2 interactive words */
+    .b2-word {
+      text-decoration: underline dotted var(--b2-color);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+      color: var(--b2-color);
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      display: inline-block;
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    .b2-word:hover {
+      background-color: #fdecea;
+    }
+
+    .tooltip {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: 130%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #222;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 400;
+      white-space: nowrap;
+      z-index: 20;
+      transition: opacity 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+    }
+
+    .tooltip::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: #222 transparent transparent transparent;
+    }
+
+    .b2-word.active .tooltip {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* Notes table */
+    .notes-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .notes-table th, .notes-table td {
+      border: 1px solid var(--border);
+      padding: 10px;
+    }
+
+    .notes-table th {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .blank-line {
+      display: inline-block;
+      min-width: 240px;
+      border-bottom: 1.5px dashed var(--primary);
+      height: 1.2em;
+      vertical-align: bottom;
+    }
+
+    /* Questions list */
+    .question-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 12px 0 0;
+    }
+
+    .question-list li {
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+    }
+
+    /* Instruments grid */
+    .instruments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .instrument-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      background: #fffdf9;
+    }
+
+    .instrument-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      m
+
+
+argin-bottom: 8px;
+    }
+
+    .instrument-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .visual-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: #6b625b;
+      background: #f0ece3;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    /* Adjectives & details task */
+    .adj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .adj-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fffdf9;
+    }
+
+    .adj-card img {
+      width: 100%;
+      height: 125px;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+
+    .adj-prompt {
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    /* Listening quiz */
+    .quiz-item {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .quiz-q {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .quiz-ans {
+      color: #3b6e4c;
+      font-weight: 500;
+    }
+
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    /* Podcast & script */
+    .podcast-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-start;
+      background: var(--accent-soft);
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .podcast-box img {
+      width: 210px;
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .podcast-meta {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .speaker-block {
+      background: #faf8f5;
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .notes-box {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #4a433d;
+      background: #ffffff;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .summary-box {
+      background: #f3f7f4;
+      border-left: 4px solid #3b6e4c;
+      padding: 14px 16px;
+      border-radius: 8px;
+    }
+
+    max-width: 600px {
+      .blank-line {
+        min-width: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>МУЗЫКА И САКСОФОН</h1>
+      <p>Нажмите на подчёркнутые слова уровня <strong style="color: var(--b2-color);">B2</strong>, чтобы увидеть перевод на английский язык.</p>
+    </header>
+
+    <!-- Слайд 1: Нотный ряд и вопросы о музыке -->
+    <section class="card">
+      <h2>1. Музыка и ноты</h2>
+      <table class="notes-table">
+        <tr>
+          <th>Слоги</th>
+          <td>до</td>
+          <td>ре</td>
+          <td>ми</td>
+          <td>фа</td>
+          <td>соль</td>
+          <td>ля</td>
+          <td>си</td>
+        </tr>
+        <tr>
+          <th>Буквы</th>
+          <td>c</td>
+          <td>d</td>
+          <td>e</td>
+          <td>f</td>
+          <td>g</td>
+          <td>a</td>
+          <td>h</td>
+        </tr>
+      </table>
+      <p>Это – <span class="blank-line"></span></p>
+
+      <ul class="question-list">
+        <li>~ Как часто ты слушаешь музыку?</li>
+        <li>~ Какого <span class="b2-word" onclick="toggleTooltip(this)">жанра<span class="tooltip">genre</span></span>? (классическая, народная, поп-музыка, рок, джаз, электронная музыка, фолк)</li>
+        <li>~ Есть ли у тебя любимый (русский) <span class="b2-word" onclick="toggleTooltip(this)">композитор<span class="tooltip">composer</span></span>/<span class="b2-word" onclick="toggleTooltip(this)">исполнитель<span class="tooltip">performer / artist</span></span>/группа?</li>
+        <li>~ Сколько треков у тебя в плейлисте?</li>
+        <li>~ Тебе больше нравятся песни или <span class="b2-word" onclick="toggleTooltip(this)">инструментальные<span class="tooltip">instrumental</span></span> <span class="b2-w
+
+
+ord" onclick="toggleTooltip(this)">композиции<span class="tooltip">compositions / pieces</span></span>?</li>
+      </ul>
+    </section>
+
+    <!-- Слайд 2: Музыкальные инструменты -->
+    <section class="card">
+      <h2>2. Музыкальные инструменты</h2>
+      <div class="instruments-grid">
+        <div class="instrument-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Acoustic_guitar.png/640px-Acoustic_guitar.png" alt="Гитара">
+          <div class="instrument-name">Гитара</div>
+          <span class="visual-badge">акустическая гитара</span>
+        </div>
+        <div class="instrument-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Upright_piano.jpg/640px-Upright_piano.jpg" alt="Пианино">
+          <div class="instrument-name">Пианино</div>
+          <span class="visual-badge">чёрное пианино</span>
+        </div>
+        <div class="instrument-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Trumpet_1.jpg/640px-Trumpet_1.jpg" alt="Труба">
+          <div class="instrument-name">Труба</div>
+          <span class="visual-badge">медный духовой</span>
+        </div>
+        <div class="instrument-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Alto_saxophone.jpg/640px-Alto_saxophone.jpg" alt="Саксофон">
+          <div class="instrument-name">Саксофон</div>
+          <span class="visual-badge">альт-саксофон</span>
+        </div>
+        <div class="instrument-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Violin_VL100.jpg/640px-Violin_VL100.jpg" alt="Скрипка">
+          <div class="instrument-name">Скрипка</div>
+          <span class="visual-badge">смычковый струнный</span>
+        </div>
+        <div class="instrument-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Synthesizer_keyboard.jpg/640px-Synthesizer_keyboard.jpg" alt="Синтезатор">
+          <div class="instrument-name">Синтезатор</div>
+          <span class="visual-badge">электронный клавишный</span>
+        </div>
+        <div class="instrument-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Concert_flute.jpg/640px-Concert_flute.jpg" alt="Флейта">
+          <div class="instrument-name">Флейта</div>
+          <span class="visual-badge">поперечная флейта</span>
+        </div>
+        <div class="instrument-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Snare_drum.jpg/640px-Snare_drum.jpg" alt="Барабан">
+          <div class="instrument-name">Барабан</div>
+          <span class="visual-badge">малый барабан с палочками</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Слайд 3: Задания -->
+    <section class="card">
+      <h2>3. Задания</h2>
+      <ul class="question-list">
+        <li>Какой музыкальный инструмент твой любимый?</li>
+        <li>Умеешь ли ты играть на каком-то музыкальном инструменте?</li>
+        <li>На каком хотел(а) бы научиться играть?</li>
+      </ul>
+
+      <h3 style="margin-top: 22px;">Какой этот инструмент? (впиши прилагательные)</h3>
+      <div class="adj-grid">
+        <div class="adj-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Acoustic_guitar.png/640px-Acoustic_guitar.png" alt="Гитара">
+          <div class="adj-prompt">Струнный (деревянный) <span class="blank-line" style="min-width: 110px;"></span></div>
+        </div>
+        <div class="adj-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Upright_piano.jpg/640px-Upright_piano.jpg" alt="Пианино">
+          <div class="adj-prompt">Клавишный (чёрный) <span class="blank-line" style="min-width: 110px;"></span></div>
+        </div>
+        <div class="adj-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Alto_saxophone.jpg/640px-Alto_saxophone.jpg" alt="Саксофон">
+          <div class="adj-prom
+
+
+pt">Духовой (блестящий) <span class="blank-line" style="min-width: 110px;"></span></div>
+        </div>
+        <div class="adj-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Snare_drum.jpg/640px-Snare_drum.jpg" alt="Барабан">
+          <div class="adj-prompt">Ударный (круглый) <span class="blank-line" style="min-width: 110px;"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Слайд 4: Аудирование -->
+    <section class="card">
+      <h2>4. Прослушай аудирование и ответь на вопросы</h2>
+      <div style="text-align: center; margin-bottom: 16px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Saxophone_mouthpiece_and_ligature.jpg/640px-Saxophone_mouthpiece_and_ligature.jpg" alt="Мундштук и трость саксофона" style="max-width: 240px; border-radius: 10px;">
+        <div class="visual-badge">Мундштук, лигатура и трость саксофона</div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">О каком музыкальном инструменте идёт речь?</div>
+        <div class="quiz-ans">Саксофон</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">Как называют человека, который на нём играет?</div>
+        <div class="quiz-ans">Саксофонист</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">В каких <span class="b2-word" onclick="toggleTooltip(this)">ансамблях<span class="tooltip">ensembles</span></span> чаще всего играют на этом инструменте?</div>
+        <div class="quiz-ans">Джазовых</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">С каким другим инструментом его сравнивают?</div>
+        <div class="options-row">
+          <label><input type="checkbox"> Труба</label>
+          <label><input type="checkbox" checked> Флейта</label>
+          <label><input type="checkbox"> Гитара</label>
+          <label><input type="checkbox"> Синтезатор</label>
+        </div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">Флейта всегда была металлической?</div>
+        <div class="options-row">
+          <label><input type="radio" name="q5"> 1. Да</label>
+          <label><input type="radio" name="q5" checked> 2. Нет. Флейта была деревянной</label>
+        </div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">Оба инструмента относят к духовым деревянным?</div>
+        <div class="options-row">
+          <label><input type="radio" name="q6" checked> 1. Да</label>
+          <label><input type="radio" name="q6"> 2. Нет. <span class="blank-line" style="min-width: 120px;"></span></label>
+        </div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">Саксофон на самом деле деревянный?</div>
+        <div class="options-row">
+          <label><input type="radio" name="q7"> 1. Да</label>
+          <label><input type="radio" name="q7" checked> 2. Нет. Саксофон медный</label>
+        </div>
+      </div>
+      <div class="quiz-item" style="border-bottom: none; margin-bottom: 0;">
+        <div class="quiz-q">Единственная деревянная часть саксофона – <span class="b2-word" onclick="toggleTooltip(this)">трость<span class="tooltip">reed</span></span>?</div>
+        <div class="options-row">
+          <label><input type="radio" name="q8" checked> 1. Да</label>
+          <label><input type="radio" name="q8"> 2. Нет. <span class="blank-line" style="min-width: 120px;"></span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Слайд 5: Флейта (стеклянный / оловянный / деревянный) -->
+    <section class="card">
+      <h2>5. Материал флейты</h2>
+      <div style="text-align: center;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Wooden_recorder.jpg/640px-Wooden_recorder.jpg" alt="Деревянная флейта" style="max-width: 260px; border-radius: 10px; margin-bottom: 12px;">
+      </div>
+      <div class="options-row" style="justify-content: center; font-size: 1.05rem;">
+        <span>стеклянный</span> •
+        <
+
+
+span>оловянный</span> •
+        <strong style="color: var(--accent);">деревянный</strong>
+      </div>
+    </section>
+
+    <!-- Слайд 6: Нотивный подкаст -->
+    <section class="card">
+      <h2>6. Нотивный подкаст</h2>
+      <div class="podcast-box">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Podcast_icon.svg/240px-Podcast_icon.svg.png" alt="Нотивный подкаст">
+        <div class="podcast-meta">
+          <p><strong>«Подкаст о языке музыки доступным языком слов».</strong> Что было, когда не было музыки, как она затем развивалась, записывалась и чьей <span class="b2-word" onclick="toggleTooltip(this)">привилегией<span class="tooltip">privilege</span></span> была.</p>
+          <p>Выходит с 2020 года. Ведущая – Виктория Грем.</p>
+          <p>Ссылка: <a href="http://notivepodcast.ru/" target="_blank" rel="noopener">http://notivepodcast.ru/</a></p>
+          <span class="visual-badge">Скриншот страницы выпуска «Орган» (59 выпуск 5 сезона, 1 ч 18 мин, платформа Mave)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Слайды 7–8: Скрипт и анализ -->
+    <section class="card">
+      <h2>7. Скрипт и разбор речи</h2>
+
+      <div class="speaker-block">
+        <h3>Первый отрывок, один спикер (Вика, ведущая):</h3>
+        <p>
+          Мы сегодня с вами будем говорить про инструмент / который у большинства слушателей <span class="b2-word" onclick="toggleTooltip(this)">ассоциируется<span class="tooltip">is associated</span></span> совсем с / <span class="b2-word" onclick="toggleTooltip(this)">неакадемической<span class="tooltip">non-academic</span></span> музыкой / и, я думаю, редко / кто может себе представить, чтоб в <span class="b2-word" onclick="toggleTooltip(this)">симфоническом<span class="tooltip">symphonic</span></span> оркестре / сидел саксофонист.
+
+          Я думаю, что, даже если мы спросим / «А вот скажите какое-нибудь музыкальное <span class="b2-word" onclick="toggleTooltip(this)">произведение<span class="tooltip">work / piece</span></span>, где, вот, вы помните, чтоб был саксофон» / мне кажется / ну, наверное, большинство слушателей такое не вспомнят / зато, если говорить о каких-то джазовых <span class="b2-word" onclick="toggleTooltip(this)">ансамблях<span class="tooltip">ensembles</span></span>, оно сразу всплывает.
+
+          Саксофон – инструмент, по мне, довольно <span class="b2-word" onclick="toggleTooltip(this)">уникальный<span class="tooltip">unique</span></span> / с точки зрения хотя бы того, что <span class="b2-word" onclick="toggleTooltip(this)">наблюдается<span class="tooltip">is observed</span></span> некоторая <span class="b2-word" onclick="toggleTooltip(this)">родственная<span class="tooltip">related / akin</span></span> связь с флейтой / объясню почему.
+        </p>
+        <div class="notes-box">
+          <strong>Речевые неточности:</strong> «совсем с неакадемической» вместо «с совсем неакадемической», «скажите произведение» вместо «назовите произведение».
+
+          <strong>Особенности речи:</strong> Разговорная лексика, слова-паразиты. Ответы на вопросы к тексту. Устойчивые сочетания («представить себе»), вводные слова и конструкции («я думаю», «по мне», «мне кажется», «с точки зрения»).
+        </div>
+      </div>
+
+      <div class="speaker-block">
+        <h3>Второй отрывок, два спикера (Вика и Артём Никоноров, гость):</h3>
+        <p>
+          <strong>Вика:</strong> Когда мы писали выпуск про флейту / я вполне логично спросила / «на данный момент флейта делается из металла / при этом она относится к группе деревянных духовых инструментов / по логике, мы можем сказать, почему это так / потому что раньше она была правда не металлическая».
+
+          Так вот саксофон / ваааау / хаха / он тоже относится к группе деревянных духовых инструментов / и, что для меня <span class="b2-word" onclick="toggleTooltip(this)">удивительно<span class="tooltip">surprising / amazing</span></span> / если про флейту мы ещё можем объяснить, почему это так / то про саксофон, кажется,
+
+
+это не очень объяснимо / потому что саксофон никогда не был деревянным.
+
+          Расскажете нам, как так он туда попал / хотя, <span class="b2-word" onclick="toggleTooltip(this)">очевидно<span class="tooltip">obviously / evidently</span></span>, вроде должен быть в медных.
+        </p>
+        <div class="notes-box">
+          <strong>Речевые неточности:</strong> глагол «спрашивать» открывает цитату, но сама цитата не является вопросительным предложением, скорее просто рассуждение.
+
+          <strong>Особенности речи:</strong> Эмоционально окрашенные слова, междометия. Ответы на вопросы к тексту. Вводные слова и конструкции («по логике», «кажется»).
+        </div>
+
+        <p style="margin-top: 14px;">
+          <strong>Артём Никоноров:</strong> Попал он туда очень легко / хаха / только из-за одного / из-за одного <span class="b2-word" onclick="toggleTooltip(this)">признака<span class="tooltip">feature / trait / criterion</span></span> / это <span class="b2-word" onclick="toggleTooltip(this)">трость<span class="tooltip">reed</span></span> / всё / это <span class="b2-word" onclick="toggleTooltip(this)">единственное<span class="tooltip">the only thing</span></span>, что его <span class="b2-word" onclick="toggleTooltip(this)">объединяет<span class="tooltip">unites / connects</span></span> / то, что трость деревянная и она <span class="b2-word" onclick="toggleTooltip(this)">изначально<span class="tooltip">originally / initially</span></span> была деревянная / поэтому саксофоны относятся к деревянным духовым инструментам / только по этому <span class="b2-word" onclick="toggleTooltip(this)">признаку<span class="tooltip">feature / trait / criterion</span></span> / в <span class="b2-word" onclick="toggleTooltip(this)">остальном<span class="tooltip">otherwise / as for the rest</span></span> я тоже не понимаю, почему так / но так сложилось и так уже очень много лет / 150 там, больше…
+        </p>
+        <div class="notes-box">
+          <strong>Речевые неточности:</strong> надо либо «объединяет его с…», либо «их объединяет».
+
+          <strong>Особенности речи:</strong> Эмоционально окрашенные слова, запинки. Ответы на вопросы к тексту. Устойчивые выражения («так сложилось»).
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <strong>Общий вывод:</strong> Текст вполне легко воспринимается на слух, но одну мысль спикер иногда выражает очень <span class="b2-word" onclick="toggleTooltip(this)">громоздко<span class="tooltip">cumbersomely / wordily</span></span> (только из-за одного + это единственное + только по этому признаку). Зато студент наверняка услышит ответ на вопрос в задании. Темп нормальный, <span class="b2-word" onclick="toggleTooltip(this)">дикция<span class="tooltip">diction</span></span> у спикеров хорошая, лексика лёгкая, но есть разговорная и профессиональная (не затрудняет понимания). Оба отрывка надо прослушать дважды.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function toggleTooltip(element) {
+      const allWords = document.querySelectorAll('.b2-word');
+      allWords.forEach(word => {
+        if (word !== element) {
+          word.classList.remove('active');
+        }
+      });
+      element.classList.toggle('active');
+    }
+
+    document.addEventListener('click', function(event) {
+      if (!event.target.closest('.b2-word')) {
+        document.querySelectorAll('.b2-word').forEach(word => word.classList.remove('active'));
+      }
+    });
+  </script>
+</body>
+</html>
